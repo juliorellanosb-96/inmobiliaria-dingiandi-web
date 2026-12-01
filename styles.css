@@ -82,6 +82,9 @@ css
 .hero-seguros{
     position: relative;
     min-height: 85vh;
+    height: 600px;
+    max-width: 1400px;
+    margin: 0 auto;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -194,4 +197,66 @@ footer{background:var(--primary);color:var(--white);padding:50px 5% 20px 5%}
 }
 @media(max-width:900px){
     .hero-seguros{ padding: 60px 6% 24px; }
+}
+.hero-seguros{
+    position: relative;
+    height: 600px;                 /* altura fija: ya no depende de la pantalla */
+    min-height: 0;                 /* sacá el 85vh */
+    max-width: 1400px;             /* ancho máximo: la imagen no se agranda más */
+    margin: 0 auto;                /* queda centrada */
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 30px;
+    background-image: url('../imagenes/hero-seguros.jpeg');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-color: #0f2846;
+    overflow: hidden;
+}
+@media(max-width:900px){
+    .hero-seguros{
+        height: 520px;
+        padding: 60px 6% 24px;
+        background-position: 70% bottom;
+    }
+}
+@media(min-width:901px){
+    .hero-seguros{
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+}
+/* HERO SEGUROS */
+.hero-seguros{
+    position: relative;
+    width: 100%;
+    max-width: 1200px;                 /* tope: la imagen no se agranda más */
+    height: 600px;                     /* altura fija */
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px 30px;
+    background: #0f2846 url('imagenes/hero-seguros.jpeg') center 35% / cover no-repeat;
+    overflow: hidden;
+}
+
+.hero-seguros::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,40,70,0.85) 0%, rgba(15,40,70,0.45) 45%, rgba(15,40,70,0.10) 100%);
+}
+
+.hero-seguros .hero-texto{ position: relative; z-index: 1; max-width: 800px; color: white; }
+@media(max-width:900px){
+    .hero-seguros{
+        height: 520px;
+        padding: 0 6% 24px;
+        background-position: center 35%;
+    }
 }
