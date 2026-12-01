@@ -185,7 +185,7 @@ footer{background:var(--primary);color:var(--white);padding:50px 5% 20px 5%}
 .whatsapp-icono{ width: 36px; height: 36px; }
 
 @media(max-width:900px){
-    .hero{min-height:520px;background-position:70% center;padding:0 6%;justify-content:center}
+    .hero .hero-seguros{min-height:520px;background-position:70% center;padding:0 6%;justify-content:center}
     .hero-texto{align-items:center;text-align:center}
     .btn-hero{align-self:center}
     .form-contacto{grid-template-columns:1fr}
