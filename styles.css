@@ -47,7 +47,7 @@ body{font-family:"Libertinus Serif",serif;background:var(--bg);color:var(--text)
     position: relative;
     min-height: 85vh;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     text-align: center;
     padding: 80px 20px;
@@ -78,6 +78,31 @@ body{font-family:"Libertinus Serif",serif;background:var(--bg);color:var(--text)
     transition: all 0.3s ease;
 }
 .btn-hero:hover{ background: #e65e00; border-color: #e65e00; transform: translateY(-2px); }
+css
+.hero-seguros{
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 30px;   /* arriba 80 | costados 20 | abajo 30 (antes 80) */
+    background-image: url('../imagenes/hero-seguros.jpeg');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+/* Capa oscura: más fuerte abajo (donde está el texto), casi transparente arriba */
+.hero-seguros::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,40,70,0.85) 0%, rgba(15,40,70,0.45) 45%, rgba(15,40,70,0.10) 100%);
+}
+
+.hero-seguros .hero-texto{ position: relative; z-index: 1; max-width: 800px; color: white; }
 
 /* SECCIONES */
 .secciones-tarjetas{padding:70px 5%;text-align:center}
@@ -166,4 +191,7 @@ footer{background:var(--primary);color:var(--white);padding:50px 5% 20px 5%}
     .form-contacto{grid-template-columns:1fr}
     .mi-titulo{font-size:1.2rem}
     .logo-header{height:40px}
+}
+@media(max-width:900px){
+    .hero-seguros{ padding: 60px 6% 24px; }
 }
