@@ -293,3 +293,32 @@ footer{background:var(--primary);color:var(--white);padding:50px 5% 20px 5%}
     .historia-contenedor{ grid-template-columns: 1fr; gap: 30px; }
     .historia-imagen img{ height: 300px; }
 }
+.historia-imagen img{
+    width: 100%;
+    height: auto;              /* ya no es fija */
+    aspect-ratio: 4 / 3;       /* mantiene la forma al achicarse */
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(24,69,136,0.15);
+    display: block;
+}
+
+@media(max-width:900px){
+    .historia-contenedor{ grid-template-columns: 1fr; gap: 30px; }
+    .historia-imagen{ max-width: 560px; margin: 0 auto; }  /* en celular no se estira de más */
+    .historia-imagen img{ height: auto; }                  /* sacá el height: 300px que tenías */
+}
+.historia-imagen img{
+    width: 100%;
+    height: auto;          /* usa la altura natural de la foto */
+    aspect-ratio: auto;    /* sin marco fijo */
+    object-fit: contain;   /* nunca recorta */
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(24,69,136,0.15);
+    display: block;
+}
+
+@media(max-width:900px){
+    .historia-contenedor{ grid-template-columns: 1fr; gap: 30px; }
+    .historia-imagen{ max-width: 560px; margin: 0 auto; }
+}
